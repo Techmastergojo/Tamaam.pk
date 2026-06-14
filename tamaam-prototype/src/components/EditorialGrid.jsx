@@ -11,11 +11,35 @@ export function EditorialGrid({ products, onAction, introFinished }) {
     }
   }, [introFinished, controls]);
 
+  // Asymmetric staggering classes for a premium editorial layout
+  const getCardLayoutClass = (index) => {
+    if (index % 3 === 1) {
+      return "md:translate-y-12";
+    }
+    if (index % 3 === 2) {
+      return "md:translate-y-6";
+    }
+    return "";
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-8 py-32 relative z-20">
-      <div className="flex flex-col items-center mb-24">
+    <div className="max-w-7xl mx-auto px-8 py-32 md:py-48 relative z-20">
+      {/* Editorial Title Section */}
+      <div className="flex flex-col items-center mb-28">
+        <motion.span
+          className="font-sans text-[10px] uppercase tracking-[0.4em] text-[var(--color-accent)] mb-3"
+          initial="hidden"
+          animate={controls}
+          variants={{
+            hidden: { opacity: 0, y: 10 },
+            visible: { opacity: 0.6, y: 0, transition: { duration: 1 } }
+          }}
+        >
+          Selected Volumes
+        </motion.span>
+        
         <motion.h2 
-          className="text-5xl md:text-7xl font-serif font-light text-center mb-6 tracking-tight text-text"
+          className="text-5xl md:text-7xl font-serif font-light text-center mb-6 tracking-tight text-[var(--color-text-primary)] italic"
           initial="hidden"
           animate={controls}
           variants={{
@@ -25,8 +49,9 @@ export function EditorialGrid({ products, onAction, introFinished }) {
         >
           Curated Literature
         </motion.h2>
+        
         <motion.div 
-          className="w-24 h-[1px] bg-gold/50"
+          className="w-20 h-[1px] bg-[var(--color-accent)]/30"
           initial="hidden"
           animate={controls}
           variants={{
@@ -36,13 +61,15 @@ export function EditorialGrid({ products, onAction, introFinished }) {
         ></motion.div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+      {/* Asymmetric Editorial Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-x-12 md:gap-y-24 pb-16">
         {products.map((product, index) => (
           <motion.div
             key={product.id}
             custom={index}
             initial="hidden"
             animate={controls}
+            className={getCardLayoutClass(index)}
             variants={{
               hidden: { opacity: 0, y: 60 },
               visible: i => ({
@@ -50,8 +77,8 @@ export function EditorialGrid({ products, onAction, introFinished }) {
                 y: 0,
                 transition: {
                   delay: i * 0.1,
-                  duration: 0.8,
-                  ease: [0.25, 1, 0.5, 1] // premium easeOutQuart
+                  duration: 0.9,
+                  ease: [0.215, 0.610, 0.355, 1] // EaseOutCubic
                 }
               })
             }}
