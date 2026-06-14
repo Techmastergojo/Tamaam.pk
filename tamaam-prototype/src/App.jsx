@@ -155,10 +155,10 @@ function App() {
       </AnimatePresence>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-16 px-6 mt-32">
+      <footer className="border-t border-[var(--color-border-hairline)] py-16 px-6 mt-32 bg-[var(--color-surface)]">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-          <p className="font-serif italic text-white/40 text-xl">Tamaam.pk © 2024</p>
-          <div className="font-sans text-xs uppercase tracking-[0.2em] text-white/30 mt-4 md:mt-0">
+          <p className="font-serif italic text-[var(--color-text-secondary)] text-xl">Tamaam.pk © 2026</p>
+          <div className="font-sans text-xs uppercase tracking-[0.2em] text-[var(--color-accent)] mt-4 md:mt-0">
             A Premium Reading Experience
           </div>
         </div>
