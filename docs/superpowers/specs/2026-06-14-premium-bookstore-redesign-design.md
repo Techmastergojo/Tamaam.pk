@@ -1,107 +1,66 @@
 # Spec: Tamaam.pk Premium Bookstore Redesign
 
 ## 1. Goal & Vision
-The objective is to overhaul the Tamaam.pk prototype into a high-end, immersive e-commerce bookstore. We aim for an "award-winning" digital experience that treats books like premium artifacts rather than generic items. 
+Overhaul the Tamaam.pk store to shed any generic, cookie-cutter "AI slop" or template-like feel. This is a premium digital bookstore designed as an editorial showcase ("Velvet Parchment" theme). 
 
-Key visual pillars:
-*   **Velvet Nocturne Aesthetic:** Cinematic obsidian tones, gold/amber glowing micro-highlights, editorial typography.
-*   **Tactile Ink & Gold Minimalist UI:** Purge all generic "glassmorphism" (AI slop) in favor of solid matte surfaces, razor-sharp hair-thin gold and charcoal borders, and structured editorial divisions (simulating a premium physical publication layout).
-*   **Immersive Video Hero:** Fullscreen video entrance using the provided video `docs/vid/A_fast_paced_dynamic_D_moti.mp4`, blending into the main shop.
-*   **Animated Mascot ("Kitaabi"):** A custom scroll-aware, emotional SVG mascot that guides the user and breaks the fourth wall with witty Urdu/English remarks.
+Key visual and interactive updates:
+*   **Background Loop Hero**: Completely remove the standalone curtain gate / entry video intro. Place the video (`docs/vid/A_fast_paced_dynamic_D_moti.mp4`) as an autoplaying, looping background inside the main Hero section, fully muted with no sound controls, overlaid with a premium gradient.
+*   **Mascot (Ali Bhai)**: Replace the book mascot ("Kitaabi") with a retro pixel-art mascot representing the store owner, Ali Bhai (with glasses, beard, holding a cup of tea/book). The mascot docks at the bottom-right and moves, waves, or reacts at specific scroll/interaction checkpoints.
+*   **Paper Animations**: Integrate a paper-peel (corner curl) hover animation on product cards and a subtle background effect of floating/drifting pages.
+*   **High-End Typography & Color Palette**: Move completely away from system defaults or standard `Space Grotesk`. Pair a classic serif (`Cormorant Garamond`) with a luxurious geometric sans-serif (`Plus Jakarta Sans`) on a matte velvet canvas.
 
 ---
 
 ## 2. Design System & Style Tokens
 
-### Color Palette
-*   `--color-background`: `#09090b` (Deep Matte Obsidian - solid velvet texture)
-*   `--color-surface`: `#131316` (Solid Ink Charcoal - matte surface, no transparency)
-*   `--color-surface-hover`: `#1c1c20` (Elevated Matte Charcoal)
-*   `--color-accent`: `#c2410c` (Electric Amber)
-*   `--color-gold`: `#d97706` (Warm Muted Gold - tactile gold embossing)
-*   `--color-text-primary`: `#f4f4f5` (Warm Ivory)
-*   `--color-text-secondary`: `#a1a1aa` (Muted Bronze/Pewter)
-*   `--color-border-hairline`: `rgba(255, 255, 255, 0.07)` (Ultra-sharp solid thin lines)
-*   `--color-border-gold`: `rgba(217, 119, 6, 0.2)`
+### Color Palette ("Velvet Parchment")
+*   `--color-background`: `#0A0A0C` (Matte Ink Black - textured solid velvet)
+*   `--color-surface`: `#141418` (Warm Linen Charcoal - solid card backgrounds)
+*   `--color-surface-hover`: `#1C1C22` (Elevated Matte Charcoal)
+*   `--color-accent`: `#D4AF37` (Brushed Antique Gold - CTAs, highlight borders, prices)
+*   `--color-accent-hover`: `#B3922E` (Deep Gold)
+*   `--color-text-primary`: `#F4F4F6` (Alabaster White)
+*   `--color-text-secondary`: `#9E9EA8` (Muted Cashmere Gray)
+*   `--color-border-hairline`: `rgba(197, 168, 128, 0.15)` (Fine gold-tinted hairline boundaries)
 
 ### Typography
-*   `font-serif`: `Playfair Display`, serif (sophisticated, high-editorial titles)
-*   `font-sans`: `Space Grotesk`, sans-serif (clean, geometric interface text, prices, and buttons)
+*   `font-serif`: `Cormorant Garamond`, serif (literary headings, titles, category callouts)
+*   `font-sans`: `Plus Jakarta Sans`, sans-serif (interface buttons, navigation, product titles, prices)
 
 ### Visual Effects
-*   **Editorial Borders:** Instead of blur effects, the site will use clean, solid grid dividers (like a newspaper or premium catalog).
-*   **Film Grain Overlay:** A persistent, extremely subtle CSS noise texture overlay to create a tactile paper feel.
-*   **Shadow Depth:** Soft, heavy solid shadows rather than glow effects to make cards feel like tangible books.
+*   **Film Grain Overlay**: Subtle SVG-based CSS noise texture overlay for a physical paper texture.
+*   **Solid Editorial Divides**: Grid layouts bordered by 1px solid antique gold hairline strokes. No drop-shadow glow or generic blur overlays.
 
 ---
 
-## 3. Component Architecture & Interactions
+## 3. Component Structure & Actions
 
-```mermaid
-graph TD
-  App[App.jsx] --> HeroIntro[components/HeroIntro.jsx]
-  App --> Navbar[components/Navbar.jsx]
-  App --> EditorialGrid[components/EditorialGrid.jsx]
-  App --> Mascot[components/Mascot.jsx]
-  App --> CartDrawer[components/CartDrawer.jsx]
-  EditorialGrid --> ProductCard[components/ProductCard.jsx]
-```
-
-### 3.1 HeroIntro (`components/HeroIntro.jsx`)
-*   **Functionality:** Fullscreen video player playing `docs/vid/A_fast_paced_dynamic_D_moti.mp4`.
-*   **Interactions:** 
-    *   Plays inline, muted, with autoplay.
-    *   Features a solid layout transition—the video slides open from the center like theater curtains once finished or skipped.
-    *   A skip button in the bottom-right corner styled like a book index tab.
-    *   Upon completion or skipping, fades out with a custom sliding split transition.
+### 3.1 Hero Section (`components/HeroSection.jsx`)
+*   **Role**: Replace the intro gate. Located directly at the top of the main screen.
+*   **Structure**: 
+    - Full-bleed background video container running `A_fast_paced_dynamic_D_moti.mp4`.
+    - Always muted, autoplaying, looping, no sound/mute toggles.
+    - Soft dark gradient overlay (`to-bottom`, from `rgba(10, 10, 12, 0.4)` to solid `#0A0A0C`) for readability.
+    - Centered typography: Title *"TAMAAM"* in large `Cormorant Garamond` serif and a premium CTA button *"Explore Collection"* to scroll to the catalog.
 
 ### 3.2 Mascot (`components/Mascot.jsx`)
-*   **Visual Structure:** Inline vector SVG of "Kitaabi" (a book with round glasses, expressive eyes, a bookmark tongue, and floating pages).
-*   **Scroll Tracking:** Rather than tracking mouse movements, the mascot listens to window scroll percentage. As the user scrolls down, the mascot rotates and pivots its eyes/body downwards, looking at the content the user is reading.
-*   **States & Dialogue:**
-    *   `idle`: Gentlest hover/float animation. Witty text bubble appears occasionally.
-    *   `add_to_cart`: Kitaabi does a celebratory spin, eyes turn to hearts, and speaks a comical line.
-    *   `hover_product`: Kitaabi peeks over its glasses, looking interested.
-    *   `checkout`: Kitaabi holds a miniature gold coin or coin bag, saying: *"Paisa phenk, tamaasha dekh!"*
-*   **Sample Quotes:**
-    *   *Add Self-Help:* *"Ah, another self-help book. Let me know if you actually finish this one."*
-    *   *Add Business:* *"Trying to become a billionaire by next Tuesday? Respect."*
-    *   *Add Book Deals:* *"Oho, looking for deals? Wholesale prices for retail dreams!"*
-    *   *Add Fiction:* *"Escaping reality again? Don't worry, your secrets are safe with me."*
+*   **Visual Representation**: Custom pixel-art SVG character of Ali Bhai (glasses, beard, book/tea cup).
+*   **Checkpoint Triggers**:
+    1.  **Landing/Hero Scroll Checkpoint**: Ali Bhai waves and displays speech bubble: *"Assalam-o-Alaikum! Welcome to my library. Let me know if you need help finding anything!"*
+    2.  **Category Filter Checkpoint**: When scrolling to or clicking a category filter, he pops up: *"Aha! Deep reading is a fine choice."*
+    3.  **Cart Interactions**: Performs a joyful pixel-hop animation when an item is added to the cart: *"Oho! Excellent taste. That one is a masterpiece."*
+    4.  **Checkout Phase**: Wears a retro shipping cap: *"Delivery on its way! Direct from my personal library."*
 
-### 3.3 Navbar (`components/Navbar.jsx`)
-*   **Visual:** Solid Matte Black bar with an ultra-thin gold divider line at the bottom.
-*   **Cart Actions:** Clicking the cart button slides open the `CartDrawer`.
-
-### 3.4 EditorialGrid (`components/EditorialGrid.jsx`)
-*   **Functionality:** Displays the real scraped products from `src/data.json`.
-*   **Layout:** Staggered, masonry-like editorial grid. Includes custom section headers.
-*   **Animations:** Smooth reveal animations using Framer Motion when scrolling into view.
-
-### 3.5 ProductCard (`components/ProductCard.jsx`)
-*   **Visuals:** Premium border frame. Floating book cover that casts dynamic colored glows based on the primary color of the book cover.
-*   **Interactions:** Hovering scales the book cover and moves it up (`y: -8`). Reveals a luxury gold-accented "Add to Cart" button.
-
-### 3.6 CartDrawer (`components/CartDrawer.jsx`)
-*   **Visuals:** Solid Matte Charcoal side panel (`w-96` on desktop) with thin gold border on the left side.
-*   **Features:** List of cart items, custom count adjusters, item removal, and a glowing "Place Order (Cash on Delivery)" button.
+### 3.3 Product Catalog & Staggered Cards (`components/EditorialGrid.jsx` & `components/ProductCard.jsx`)
+*   **Asymmetric Layout**: Alternating vertical heights/staggering for an editorial magazine layout.
+*   **Hover Page-Peel**: CSS/SVG hover effect simulating a curling paper corner in the bottom-right of the book card.
+*   **Drifting Leaves**: A background canvas rendering slowly drifting, semi-transparent book page SVGs that float downwards as the user scrolls.
 
 ---
 
-## 4. Implementation Phase Order
+## 4. Implementation Plan
 
-1.  **Phase 1: Styles & Assets Configuration**
-    *   Establish updated Tailwind variables in `index.css`.
-    *   Import proper Playfair Display and Space Grotesk fonts.
-2.  **Phase 2: Mascot Vector Design & Animation**
-    *   Code the `Kitaabi` SVG component.
-    *   Set up Framer Motion states for scrolling tracking, idling, and reaction triggers.
-    *   Write the dialog picker engine with Urdu/English jokes.
-3.  **Phase 3: Hero Intro Video Implementation**
-    *   Embed the local MP4 video file.
-    *   Coordinate the fading exit animations.
-4.  **Phase 4: Storefront & Cart Renovation**
-    *   Redesign `Navbar` and create `CartDrawer`.
-    *   Update `EditorialGrid` and `ProductCard` to implement premium layouts, hover glows, and real product data from `src/data.json`.
-5.  **Phase 5: Visual Polishing & Polish Review**
-    *   Add overlay background noise, subtle gold particle dust, and smooth page transition animations.
+1.  **Update Theme CSS**: Update `src/index.css` to configure Cormorant Garamond, Plus Jakarta Sans, Velvet Parchment CSS variables, and remove Space Grotesk.
+2.  **Rework App.jsx**: Remove `HeroIntro.jsx` completely. Embed the looping background video inside a revised Hero header section.
+3.  **Create Ali Bhai Pixel Mascot**: Redesign `Mascot.jsx` to render the SVG pixel art character and implement scroll-depth + action speech bubbles.
+4.  **Polish Layout & Animations**: Redesign navigation, cards with the page-peel hover transition, and write a light background component for drifting pages.
