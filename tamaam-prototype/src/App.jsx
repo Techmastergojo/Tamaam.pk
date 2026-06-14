@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/Navbar';
-import { HeroIntro } from './components/HeroIntro';
+import { HeroSection } from './components/HeroSection';
 import { EditorialGrid } from './components/EditorialGrid';
 import { Mascot } from './components/Mascot';
+import { DriftingPages } from './components/DriftingPages';
 
 // Sample data extracted from live site
 const PRODUCTS = [
@@ -73,7 +74,7 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [mascotState, setMascotState] = useState('idle');
   const [mascotContext, setMascotContext] = useState(null);
-  const [introFinished, setIntroFinished] = useState(false);
+  const [introFinished, setIntroFinished] = useState(true);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const handleAction = (type, product) => {
@@ -124,17 +125,17 @@ function App() {
     <div className="min-h-screen bg-background text-text selection:bg-accent selection:text-white relative">
       <div className="fixed inset-0 noise-bg mix-blend-overlay opacity-[0.05] pointer-events-none z-50"></div>
       
-      <AnimatePresence>
-        {!introFinished && <HeroIntro onComplete={() => setIntroFinished(true)} />}
-      </AnimatePresence>
+      <DriftingPages />
 
       <Navbar 
         cartCount={cartTotalItems} 
         onCartClick={() => setIsCartOpen(true)} 
         introFinished={introFinished} 
       />
+
+      <HeroSection onExploreClick={() => document.getElementById('catalog-start')?.scrollIntoView({ behavior: 'smooth' })} />
       
-      <main>
+      <main id="catalog-start">
         <EditorialGrid products={PRODUCTS} onAction={handleAction} introFinished={introFinished} />
       </main>
 
@@ -170,3 +171,4 @@ function App() {
 }
 
 export default App;
+
