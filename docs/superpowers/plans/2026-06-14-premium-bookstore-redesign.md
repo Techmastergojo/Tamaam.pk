@@ -19,7 +19,7 @@
 **Files:**
 - Modify: `tamaam-prototype/src/index.css`
 
-- [ ] **Step 1: Update variables and typography in index.css**
+- [x] **Step 1: Update variables and typography in index.css**
   Replace standard Tailwind fonts and colors with Cormorant Garamond, Plus Jakarta Sans, and the Velvet Parchment color scheme.
 
   ```css
@@ -75,7 +75,7 @@
   }
   ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
   ```bash
   git add tamaam-prototype/src/index.css
   git commit -m "style: configure Cormorant Garamond and Velvet Parchment palette"
@@ -89,10 +89,10 @@
 - Modify: `tamaam-prototype/src/App.jsx`
 - Delete: `tamaam-prototype/src/components/HeroIntro.jsx`
 
-- [ ] **Step 1: Delete HeroIntro.jsx**
+- [x] **Step 1: Delete HeroIntro.jsx**
   Remove the standalone curtain-split gate file.
 
-- [ ] **Step 2: Rework App.jsx to load directly into the store**
+- [x] **Step 2: Rework App.jsx to load directly into the store**
   Remove references to `HeroIntro` and default `introFinished` state to `true` (or remove the toggle state altogether). Set up layout container structure.
 
   ```jsx
@@ -110,7 +110,7 @@
   // Make sure we export App
   ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
   ```bash
   git rm tamaam-prototype/src/components/HeroIntro.jsx
   git add tamaam-prototype/src/App.jsx
@@ -125,7 +125,7 @@
 - Create: `tamaam-prototype/src/components/HeroSection.jsx`
 - Modify: `tamaam-prototype/src/App.jsx`
 
-- [ ] **Step 1: Create HeroSection component**
+- [x] **Step 1: Create HeroSection component**
   Construct the inline hero block that loops `A_fast_paced_dynamic_D_moti.mp4` muted with no overlay control buttons, displaying luxurious serif typography.
 
   ```jsx
@@ -189,10 +189,10 @@
   }
   ```
 
-- [ ] **Step 2: Render in App.jsx**
+- [x] **Step 2: Render in App.jsx**
   Render `<HeroSection>` below `<Navbar>` in `src/App.jsx`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
   ```bash
   git add tamaam-prototype/src/components/HeroSection.jsx tamaam-prototype/src/App.jsx
   git commit -m "feat: implement looping video HeroSection with editorial typography"
@@ -206,10 +206,10 @@
 - Modify: `tamaam-prototype/src/components/EditorialGrid.jsx`
 - Modify: `tamaam-prototype/src/components/ProductCard.jsx`
 
-- [ ] **Step 1: Rework EditorialGrid layout to be asymmetric**
+- [x] **Step 1: Rework EditorialGrid layout to be asymmetric**
   Modify columns to create staggered alignments and thin-line borders separating categories.
 
-- [ ] **Step 2: Rework ProductCard with paper-peel corner hover animation**
+- [x] **Step 2: Rework ProductCard with paper-peel corner hover animation**
   Implement an elegant book cover presentation with a simulated paper-curl corner in the bottom-right.
 
   ```jsx
@@ -222,7 +222,7 @@
   </div>
   ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
   ```bash
   git add tamaam-prototype/src/components/EditorialGrid.jsx tamaam-prototype/src/components/ProductCard.jsx
   git commit -m "feat: build staggered editorial catalog with paper-peel hover effect"
@@ -236,7 +236,7 @@
 - Create: `tamaam-prototype/src/components/DriftingPages.jsx`
 - Modify: `tamaam-prototype/src/App.jsx`
 
-- [ ] **Step 1: Implement DriftingPages background canvas**
+- [x] **Step 1: Implement DriftingPages background canvas**
   Create floating, falling translucent paper page SVGs that drift across the screen margins.
 
   ```jsx
@@ -280,7 +280,7 @@
   }
   ```
 
-- [ ] **Step 2: Commit**
+- [x] **Step 2: Commit**
   ```bash
   git add tamaam-prototype/src/components/DriftingPages.jsx
   git commit -m "feat: add drifting background book pages animation"
@@ -294,13 +294,13 @@
 - Modify: `tamaam-prototype/src/components/Mascot.jsx`
 - Modify: `tamaam-prototype/src/components/Mascot.test.jsx`
 
-- [ ] **Step 1: Rework Mascot with Ali Bhai Pixel Art SVG**
+- [x] **Step 1: Rework Mascot with Ali Bhai Pixel Art SVG**
   Create the SVG for Ali Bhai (round glasses, pixel-styled beard, holding a golden book or tea cup) and coordinate speech bubbles.
 
-- [ ] **Step 2: Implement scroll checkpoints**
+- [x] **Step 2: Implement scroll checkpoints**
   Add scroll position event listeners inside the Mascot component to dynamically trigger remarks when reaching coordinates.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
   ```bash
   git add tamaam-prototype/src/components/Mascot.jsx tamaam-prototype/src/components/Mascot.test.jsx
   git commit -m "feat: replace book mascot with pixel art Ali Bhai scroll character"
@@ -314,13 +314,13 @@
 - Modify: `tamaam-prototype/src/components/CartDrawer.jsx`
 - Modify: `tamaam-prototype/src/components/CheckoutAnimation.jsx`
 
-- [ ] **Step 1: Align components with Velvet Gold theme**
+- [x] **Step 1: Align components with Velvet Gold theme**
   Rework active styles, checkout truck visual, and cart list styling to match the luxury gold and charcoal tokens.
 
-- [ ] **Step 2: Run all tests to verify green state**
+- [x] **Step 2: Run all tests to verify green state**
   Run `npx vitest run` to ensure Mascot and checkout transitions don't break existing tests.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
   ```bash
   git add tamaam-prototype/src/components/CartDrawer.jsx tamaam-prototype/src/components/CheckoutAnimation.jsx
   git commit -m "feat: style CartDrawer and CheckoutAnimation with Velvet Gold theme"
