@@ -1,9 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { cn } from '../utils';
 
 export function ProductCard({ title, category, price, image, isLarge, onAddToCart, onMouseEnter }) {
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, active: false });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const xc = rect.width / 2;
+    const yc = rect.height / 2;
+    // Max rotation 16 degrees
+    const rotateY = ((x - xc) / xc) * 16;
+    const rotateX = -((y - yc) / yc) * 16;
+    setTilt({ rotateX, rotateY, active: true });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0, active: false });
+  };
+
   return (
     <motion.div
       onMouseEnter={onMouseEnter}
@@ -20,19 +38,80 @@ export function ProductCard({ title, category, price, image, isLarge, onAddToCar
       <div className="flex flex-col h-full justify-between relative z-10">
         {/* Book Cover Container with 3D shadow depth */}
         <div className="flex-1 flex justify-center items-center py-6 relative">
-          <motion.div 
-            className="relative shadow-[0_20px_45px_rgba(0,0,0,0.85)] group-hover:shadow-[0_25px_50px_rgba(212,175,55,0.18)] transition-shadow duration-500"
-            whileHover={{ scale: 1.05, rotateY: -8 }}
-            style={{ perspective: 1000 }}
+          <div 
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            className="relative select-none"
+            style={{ 
+              perspective: 1200,
+              transformStyle: 'preserve-3d'
+            }}
           >
-            <img 
-              src={image || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=600&auto=format&fit=crop"} 
-              alt={title}
-              className={cn("object-cover rounded-sm border border-white/5", isLarge ? "h-72 w-48" : "h-48 w-32")}
-            />
-            {/* Pages side effect */}
-            <div className="absolute top-0 right-0 w-[4px] h-full bg-stone-300 opacity-20 transform skew-y-6 origin-right translate-x-[4px]"></div>
-          </motion.div>
+            {/* The 3D Book Block */}
+            <div
+              style={{
+                transform: tilt.active 
+                  ? `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg) scale3d(1.06, 1.06, 1.06)`
+                  : 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
+                transition: tilt.active ? 'none' : 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)',
+                transformStyle: 'preserve-3d',
+              }}
+              className="relative shadow-[0_20px_45px_rgba(0,0,0,0.85)] group-hover:shadow-[0_25px_50px_rgba(212,175,55,0.15)] transition-shadow duration-500 rounded-sm"
+            >
+              {/* Back Cover shadow layer */}
+              <div 
+                className="absolute inset-0 bg-black/60 rounded-sm"
+                style={{
+                  transform: 'translateZ(-6px)',
+                  filter: 'blur(4px)'
+                }}
+              />
+
+              {/* Front Cover (Image) */}
+              <img 
+                src={image || "https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=600&auto=format&fit=crop"} 
+                alt={title}
+                style={{
+                  transform: 'translateZ(6px)',
+                  backfaceVisibility: 'hidden'
+                }}
+                className={cn(
+                  "object-cover rounded-sm border border-white/5 relative z-10", 
+                  isLarge ? "h-72 w-48" : "h-48 w-32"
+                )}
+              />
+
+              {/* 3D Pages Layer - Right Edge (Cream Paper) */}
+              <div 
+                className="absolute top-[1px] bottom-[1px] right-0 w-[12px] bg-[#f2ebd9] border-r border-[#dfd6be]/50 transition-opacity duration-300"
+                style={{
+                  transform: 'rotateY(90deg) translateZ(6px)',
+                  transformOrigin: 'right center',
+                  backgroundImage: 'repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(139,115,85,0.12) 1px, rgba(139,115,85,0.12) 2px)',
+                }}
+              />
+
+              {/* 3D Pages Layer - Bottom Edge (Cream Paper) */}
+              <div 
+                className="absolute left-[1px] right-[1px] bottom-0 h-[12px] bg-[#f2ebd9] border-b border-[#dfd6be]/50 transition-opacity duration-300"
+                style={{
+                  transform: 'rotateX(-90deg) translateZ(6px)',
+                  transformOrigin: 'center bottom',
+                  backgroundImage: 'repeating-linear-gradient(180deg, transparent, transparent 1px, rgba(139,115,85,0.12) 1px, rgba(139,115,85,0.12) 2px)',
+                }}
+              />
+
+              {/* 3D Pages Layer - Top Edge (Cream Paper) */}
+              <div 
+                className="absolute left-[1px] right-[1px] top-0 h-[12px] bg-[#f2ebd9] border-t border-[#dfd6be]/50 transition-opacity duration-300"
+                style={{
+                  transform: 'rotateX(90deg) translateZ(6px)',
+                  transformOrigin: 'center top',
+                  backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(139,115,85,0.12) 1px, rgba(139,115,85,0.12) 2px)',
+                }}
+              />
+            </div>
+          </div>
         </div>
 
         {/* Text Info */}

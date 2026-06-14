@@ -6,12 +6,12 @@ import React from 'react';
 describe('Mascot Component', () => {
   it('displays welcome message on idle startup', () => {
     render(<Mascot currentAction="idle" />);
-    expect(screen.getByText(/Kese ho/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ali Bhai here/i)).toBeInTheDocument();
   });
 
-  it('displays witty Urglish line when a self-help book is added', async () => {
+  it('displays premium line when a self-help book is added', async () => {
     const product = { title: "Atomic Habits", category: "Psychology" };
     render(<Mascot currentAction="add_to_cart" contextData={product} />);
-    expect(screen.getByText(/fixing your life/i)).toBeInTheDocument();
+    expect(screen.getByText(/upgrade your perspective/i)).toBeInTheDocument();
   });
 });
