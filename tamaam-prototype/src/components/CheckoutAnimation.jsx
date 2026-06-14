@@ -24,9 +24,9 @@ export function CheckoutAnimation({ onComplete }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[150] bg-[#09090b]/98 backdrop-blur-md flex flex-col items-center justify-center overflow-hidden p-6 select-none">
+    <div className="fixed inset-0 z-[150] bg-[#0A0A0C]/98 backdrop-blur-md flex flex-col items-center justify-center overflow-hidden p-6 select-none">
       {/* Editorial Decorative border */}
-      <div className="absolute inset-4 border border-gold/10 pointer-events-none rounded"></div>
+      <div className="absolute inset-4 border border-[var(--color-accent)]/10 pointer-events-none rounded"></div>
 
       <AnimatePresence mode="wait">
         {phase !== 'success' ? (
@@ -38,7 +38,7 @@ export function CheckoutAnimation({ onComplete }) {
             className="flex flex-col items-center justify-center w-full max-w-lg"
           >
             {/* The Stage */}
-            <div className="relative w-full h-64 border-b border-gold/20 flex items-end justify-center overflow-hidden mb-8">
+            <div className="relative w-full h-64 border-b border-[var(--color-accent)]/20 flex items-end justify-center overflow-hidden mb-8">
               
               {/* Stars/Sparkles in the background */}
               <div className="absolute inset-0 opacity-20 pointer-events-none">
@@ -47,7 +47,7 @@ export function CheckoutAnimation({ onComplete }) {
                     key={i}
                     animate={{ opacity: [0.2, 0.8, 0.2] }}
                     transition={{ duration: 2 + i, repeat: Infinity }}
-                    className="absolute bg-gold rounded-full"
+                    className="absolute bg-[var(--color-accent)] rounded-full"
                     style={{
                       width: 2 + (i % 2) * 2,
                       height: 2 + (i % 2) * 2,
@@ -59,7 +59,7 @@ export function CheckoutAnimation({ onComplete }) {
               </div>
 
               {/* Road / Ground Lines */}
-              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[var(--color-accent)]/30 to-transparent"></div>
 
               {/* Step 1: The Book Box Falling down */}
               {phase === 'packaging' && (
@@ -75,12 +75,12 @@ export function CheckoutAnimation({ onComplete }) {
                   className="absolute z-20 flex flex-col items-center"
                 >
                   {/* Premium Editorial Box Design */}
-                  <div className="w-16 h-16 bg-[#1c1917] border border-gold/50 rounded flex flex-col items-center justify-center shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
-                    <BookOpen size={20} className="text-gold mb-1" />
+                  <div className="w-16 h-16 bg-[#16161a] border border-[var(--color-accent)]/50 rounded flex flex-col items-center justify-center shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+                    <BookOpen size={20} className="text-[var(--color-accent)] mb-1" />
                     <span className="font-sans text-[7px] tracking-[0.1em] text-white/50 uppercase">TAMAAM</span>
                     {/* Ribbon ties */}
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full bg-orange-700/60"></div>
-                    <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-0.5 bg-orange-700/60"></div>
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full bg-[#854d0e]/60"></div>
+                    <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-0.5 bg-[#854d0e]/60"></div>
                   </div>
                 </motion.div>
               )}
@@ -115,29 +115,29 @@ export function CheckoutAnimation({ onComplete }) {
                   </div>
                 )}
 
-                {/* Highly custom, beautiful SVG Truck in Velvet Nocturne style */}
-                <svg width="120" height="70" viewBox="0 0 120 70" className="drop-shadow-[0_4px_10px_rgba(217,119,6,0.1)]">
+                {/* Custom SVG Truck in Velvet Nocturne style */}
+                <svg width="120" height="70" viewBox="0 0 120 70" className="drop-shadow-[0_4px_10px_rgba(212,175,55,0.15)]">
                   {/* Truck Cabin */}
-                  <path d="M70,30 L95,30 L108,45 L108,58 L70,58 Z" fill="#131316" stroke="#d97706" strokeWidth="1.5" />
-                  <rect x="74" y="34" width="12" height="10" rx="1" fill="#09090b" stroke="#d97706" strokeWidth="1" />
+                  <path d="M70,30 L95,30 L108,45 L108,58 L70,58 Z" fill="#141418" stroke="var(--color-accent)" strokeWidth="1.5" />
+                  <rect x="74" y="34" width="12" height="10" rx="1" fill="#0A0A0C" stroke="var(--color-accent)" strokeWidth="1" />
                   {/* Orange Headlight */}
-                  <polygon points="107,48 114,46 114,52 107,50" fill="#ea580c" className="animate-pulse" />
+                  <polygon points="107,48 114,46 114,52 107,50" fill="#f97316" className="animate-pulse" />
                   
-                  {/* Cargo Bed (Premium matte black/gold accents) */}
-                  <rect x="10" y="20" width="60" height="38" rx="2" fill="#1c1917" stroke="#d97706" strokeWidth="1.5" />
+                  {/* Cargo Bed */}
+                  <rect x="10" y="20" width="60" height="38" rx="2" fill="#1c1917" stroke="var(--color-accent)" strokeWidth="1.5" />
                   
                   {/* Gold Logo text on cargo side */}
-                  <text x="40" y="42" fill="#d97706" fontSize="7" fontFamily="serif" letterSpacing="2" textAnchor="middle">
+                  <text x="40" y="42" fill="var(--color-accent)" fontSize="7" fontFamily="Cormorant Garamond, serif" letterSpacing="2" textAnchor="middle">
                     TAMAAM
                   </text>
-                  <line x1="20" y1="46" x2="60" y2="46" stroke="#d97706" strokeWidth="0.5" strokeDasharray="2 2" />
+                  <line x1="20" y1="46" x2="60" y2="46" stroke="var(--color-accent)" strokeWidth="0.5" strokeDasharray="2 2" />
 
-                  {/* Wheels (Obsidian colored with warm gold hubcaps) */}
-                  <circle cx="30" cy="58" r="8" fill="#09090b" stroke="#d97706" strokeWidth="1.5" />
-                  <circle cx="30" cy="58" r="3" fill="#d97706" />
+                  {/* Wheels */}
+                  <circle cx="30" cy="58" r="8" fill="#0A0A0C" stroke="var(--color-accent)" strokeWidth="1.5" />
+                  <circle cx="30" cy="58" r="3" fill="var(--color-accent)" />
                   
-                  <circle cx="88" cy="58" r="8" fill="#09090b" stroke="#d97706" strokeWidth="1.5" />
-                  <circle cx="88" cy="58" r="3" fill="#d97706" />
+                  <circle cx="88" cy="58" r="8" fill="#0A0A0C" stroke="var(--color-accent)" strokeWidth="1.5" />
+                  <circle cx="88" cy="58" r="3" fill="var(--color-accent)" />
                 </svg>
               </motion.div>
             </div>
@@ -145,11 +145,11 @@ export function CheckoutAnimation({ onComplete }) {
             <motion.h2
               animate={{ opacity: [0.6, 1, 0.6] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="font-serif text-lg md:text-xl text-gold tracking-widest uppercase text-center"
+              className="font-serif text-lg md:text-xl text-[var(--color-accent)] tracking-widest uppercase text-center"
             >
               {phase === 'packaging' ? 'Securing your package...' : 'Departing warehouse...'}
             </motion.h2>
-            <p className="font-sans text-xs text-text/40 uppercase tracking-[0.2em] mt-2">
+            <p className="font-sans text-xs text-[var(--color-text-secondary)] uppercase tracking-[0.2em] mt-2">
               Tamaam Courier Express
             </p>
           </motion.div>
@@ -168,7 +168,7 @@ export function CheckoutAnimation({ onComplete }) {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', damping: 10, stiffness: 80, delay: 0.1 }}
-                className="text-gold bg-gold/5 border border-gold/40 p-6 rounded-full"
+                className="text-[var(--color-accent)] bg-[var(--color-accent)]/5 border border-[var(--color-accent)]/40 p-6 rounded-full"
               >
                 <CheckCircle2 size={64} className="stroke-[1.5]" />
               </motion.div>
@@ -183,22 +183,22 @@ export function CheckoutAnimation({ onComplete }) {
               </motion.div>
             </div>
 
-            <h2 className="font-serif text-3xl md:text-4xl text-white font-light tracking-wide mb-3">
+            <h2 className="font-serif text-3xl md:text-4xl text-[var(--color-text-primary)] font-light tracking-wide mb-3">
               Order Dispatched!
             </h2>
-            <p className="font-sans text-sm text-text/70 mb-2 leading-relaxed">
+            <p className="font-sans text-sm text-[var(--color-text-secondary)] mb-2 leading-relaxed">
               Bhai, ready ho jao! Your books have been successfully packaged and sent via **Cash on Delivery**.
             </p>
-            <p className="font-sans text-xs text-gold/80 mb-8 uppercase tracking-widest font-semibold">
+            <p className="font-sans text-xs text-[var(--color-accent)]/80 mb-8 uppercase tracking-widest font-semibold">
               Estimated Delivery: 2-3 Working Days
             </p>
 
             {/* Premium Button to Return */}
             <motion.button
-              whileHover={{ scale: 1.03, borderColor: '#d97706' }}
+              whileHover={{ scale: 1.03, borderColor: 'var(--color-accent)' }}
               whileTap={{ scale: 0.98 }}
               onClick={onComplete}
-              className="px-8 py-3.5 border border-gold/30 hover:border-gold text-gold rounded font-sans text-xs tracking-[0.2em] uppercase bg-gold/5 hover:bg-gold/10 transition-all duration-300 font-semibold"
+              className="px-8 py-3.5 border border-[var(--color-accent)]/30 hover:border-[var(--color-accent)] text-[var(--color-accent)] rounded font-sans text-xs tracking-[0.2em] uppercase bg-[var(--color-accent)]/5 hover:bg-[var(--color-accent)]/10 transition-all duration-300 font-semibold"
             >
               Return to Library
             </motion.button>
