@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
-
+import { SpotlightCard } from './ReactBits/SpotlightCard';
 const REVIEWS = [
   {
     id: 1,
@@ -51,39 +51,41 @@ export function Testimonials() {
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {REVIEWS.map((review, idx) => (
-            <motion.div
-              key={review.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -5 }}
-              className="bg-[#0D0D11] border border-[var(--color-border-hairline)] hover:border-[var(--color-accent)]/30 p-8 rounded-sm relative flex flex-col justify-between transition-all duration-300"
-            >
-              {/* Card top elements */}
-              <div>
-                <div className="flex items-center gap-1 text-[var(--color-accent)] mb-6">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={12} fill="currentColor" stroke="none" />
-                  ))}
-                </div>
-                
-                <Quote size={24} className="text-[var(--color-accent)]/15 absolute top-8 right-8" />
-                
-                <p className="font-serif italic text-text/80 text-sm leading-relaxed mb-6">
-                  "{review.text}"
-                </p>
-              </div>
+              <motion.div
+                key={review.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, delay: idx * 0.15 }}
+                whileHover={{ y: -5 }}
+                className="h-full"
+              >
+                <SpotlightCard className="bg-[#0D0D11] p-8 rounded-sm h-full flex flex-col justify-between hover:border-[var(--color-accent)]/30">
+                  {/* Card top elements */}
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-1 text-[var(--color-accent)] mb-6">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} size={12} fill="currentColor" stroke="none" />
+                      ))}
+                    </div>
+                    
+                    <Quote size={24} className="text-[var(--color-accent)]/15 absolute top-0 right-0" />
+                    
+                    <p className="font-serif italic text-text/80 text-sm leading-relaxed mb-6">
+                      "{review.text}"
+                    </p>
+                  </div>
 
-              {/* Card bottom details */}
-              <div className="pt-4 border-t border-[var(--color-border-hairline)] flex justify-between items-center text-[10px] font-sans">
-                <div>
-                  <span className="font-medium text-[var(--color-text-primary)]">{review.name}</span>
-                  <span className="text-text/40 block mt-0.5">{review.city}, PK</span>
-                </div>
-                <span className="text-text/30 uppercase tracking-widest">{review.date}</span>
-              </div>
-            </motion.div>
+                  {/* Card bottom details */}
+                  <div className="pt-4 border-t border-[var(--color-border-hairline)] flex justify-between items-center text-[10px] font-sans relative z-10">
+                    <div>
+                      <span className="font-medium text-[var(--color-text-primary)]">{review.name}</span>
+                      <span className="text-text/40 block mt-0.5">{review.city}, PK</span>
+                    </div>
+                    <span className="text-text/30 uppercase tracking-widest">{review.date}</span>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
           ))}
         </div>
 

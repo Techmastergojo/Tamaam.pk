@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-
+import { SplitText } from './ReactBits/SplitText';
+import { BlurText } from './ReactBits/BlurText';
+import { MagnetButton } from './ReactBits/MagnetButton';
 export function HeroSection({ onExploreClick }) {
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center justify-center bg-[#0A0A0C] border-b border-[var(--color-border-hairline)]">
@@ -36,32 +38,37 @@ export function HeroSection({ onExploreClick }) {
           <span className="h-[1px] w-6 bg-[var(--color-accent)]/60"></span>
         </motion.div>
         
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.3, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        <SplitText
+          text="Tamaam"
           className="font-serif text-7xl md:text-9xl text-[var(--color-text-primary)] font-light leading-none mb-6 italic tracking-tight"
-        >
-          Tamaam
-        </motion.h1>
+          delay={0.2}
+          animationConfig={{
+            container: {
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: { staggerChildren: 0.15, delayChildren: 0.2 },
+              },
+            },
+            child: {
+              hidden: { opacity: 0, y: 50 },
+              visible: { opacity: 1, y: 0, transition: { duration: 1.3, ease: [0.16, 1, 0.3, 1] } },
+            }
+          }}
+        />
         
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.65 }}
-          transition={{ duration: 1.2, delay: 0.6 }}
-          className="font-serif text-base md:text-lg text-[var(--color-text-secondary)] italic max-w-lg mb-12 leading-relaxed font-light"
-        >
-          Discover premium-bound volumes, hand-curated collections, and rare editions delivered straight to your study.
-        </motion.p>
+        <BlurText
+          text="Discover premium-bound volumes, hand-curated collections, and rare editions delivered straight to your study."
+          className="font-serif text-base md:text-lg text-[var(--color-text-secondary)] italic max-w-lg mb-12 leading-relaxed font-light opacity-65"
+          delay={0.6}
+        />
         
-        <motion.button
-          whileHover={{ scale: 1.04, boxShadow: "0 0 20px rgba(212, 175, 55, 0.15)" }}
-          whileTap={{ scale: 0.98 }}
+        <MagnetButton
           onClick={onExploreClick}
           className="px-10 py-4.5 border border-[var(--color-accent)] text-[var(--color-accent)] font-sans text-xs uppercase tracking-[0.25em] hover:bg-[var(--color-accent)] hover:text-[#0A0A0C] transition-all duration-300 font-bold rounded-sm"
         >
           Explore Library
-        </motion.button>
+        </MagnetButton>
       </div>
 
       {/* Animated Scroll Down indicator */}

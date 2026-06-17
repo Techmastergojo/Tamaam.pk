@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useAnimation } from 'framer-motion';
 import { ProductCard } from './ProductCard';
-
+import { SplitText } from './ReactBits/SplitText';
 export function EditorialGrid({ products, onAction, onProductClick, introFinished }) {
   const controls = useAnimation();
   const [activeCategory, setActiveCategory] = useState('All');
@@ -55,17 +55,9 @@ export function EditorialGrid({ products, onAction, onProductClick, introFinishe
           Selected Volumes
         </motion.span>
 
-        <motion.h2
-          className="text-5xl md:text-7xl font-serif font-light text-center mb-6 tracking-tight text-[var(--color-text-primary)] italic"
-          initial="hidden"
-          animate={controls}
-          variants={{
-            hidden: { opacity: 0, y: 30 },
-            visible: { opacity: 1, y: 0, transition: { duration: 1.2, ease: "easeOut" } }
-          }}
-        >
-          Curated Literature
-        </motion.h2>
+        <div className="text-5xl md:text-7xl font-serif font-light text-center mb-6 tracking-tight text-[var(--color-text-primary)] italic">
+          <SplitText text="Curated Literature" />
+        </div>
 
         <motion.div
           className="w-20 h-[1px] bg-[var(--color-accent)]/30"

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Send, MessageCircle } from 'lucide-react';
+import { MagnetButton } from './ReactBits/MagnetButton';
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -124,13 +125,13 @@ export function ContactForm() {
                 />
               </div>
 
-              <button
+              <MagnetButton
                 type="submit"
                 className="w-full bg-[var(--color-accent)] hover:bg-[#cfa52f] text-[#0A0A0C] font-sans font-bold uppercase text-xs py-3.5 rounded-sm transition-colors duration-300 tracking-wider flex items-center justify-center gap-2"
               >
                 <Send size={14} />
                 {submitted ? "Inquiry Sent!" : "Submit Inquiry"}
-              </button>
+              </MagnetButton>
             </form>
           </div>
 

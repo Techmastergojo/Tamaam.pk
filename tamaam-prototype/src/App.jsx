@@ -4,7 +4,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { EditorialGrid } from './components/EditorialGrid';
 import { Mascot } from './components/Mascot';
-import { DriftingPages } from './components/DriftingPages';
 import { ProductModal } from './components/ProductModal';
 import { FounderSection } from './components/FounderSection';
 import { Testimonials } from './components/Testimonials';
@@ -12,11 +11,10 @@ import PRODUCTS from './data.json';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutAnimation } from './components/CheckoutAnimation';
 import { AnnouncementBar } from './components/AnnouncementBar';
-import { CategoryShowcase } from './components/CategoryShowcase';
 import { AssuranceBar } from './components/AssuranceBar';
 import { BestDeals } from './components/BestDeals';
-import { BookQualityShowcase } from './components/BookQualityShowcase';
 import { ContactForm } from './components/ContactForm';
+import { Footer } from './components/Footer';
 
 function App() {
   // PERSISTED SHOPPING CART
@@ -95,8 +93,6 @@ function App() {
       {/* Noise background */}
       <div className="fixed inset-0 noise-bg mix-blend-overlay opacity-[0.05] pointer-events-none z-50"></div>
       
-      <DriftingPages />
-
       <AnnouncementBar />
 
       <Navbar 
@@ -108,11 +104,6 @@ function App() {
       <HeroSection onExploreClick={() => document.getElementById('catalog-start')?.scrollIntoView({ behavior: 'smooth' })} />
       
       <AssuranceBar />
-
-      <CategoryShowcase onCategorySelect={(cat) => {
-        setActiveCategory(cat);
-        document.getElementById('catalog-start')?.scrollIntoView({ behavior: 'smooth' });
-      }} />
 
       <main id="catalog-start">
         {/* Editorial Product Grid */}
@@ -131,9 +122,6 @@ function App() {
           onProductClick={(product) => setSelectedProduct(product)}
           onAddToCart={(product) => handleAction('add_to_cart', product)}
         />
-
-        {/* Tactical Book Quality & Cream Paper Showcase */}
-        <BookQualityShowcase />
 
         {/* Meet the Founder section */}
         <FounderSection />
@@ -174,14 +162,7 @@ function App() {
       </AnimatePresence>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--color-border-hairline)] py-16 px-6 bg-[var(--color-surface)]">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-          <p className="font-serif italic text-[var(--color-text-secondary)] text-xl">Tamaam.pk © 2026</p>
-          <div className="font-sans text-xs uppercase tracking-[0.2em] text-[var(--color-accent)] mt-4 md:mt-0">
-            A Premium Reading Experience
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Mascot Ali Bhai */}
       {introFinished && <Mascot currentAction={mascotState} contextData={mascotContext} />}

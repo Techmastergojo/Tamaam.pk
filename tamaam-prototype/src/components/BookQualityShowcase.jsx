@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Info, Award, Eye, BookOpen } from 'lucide-react';
+import { ShinyText } from './ReactBits/ShinyText';
 
 export function BookQualityShowcase() {
   const [sliderVal, setSliderVal] = useState(50); // percentage 0-100
@@ -69,7 +70,7 @@ export function BookQualityShowcase() {
             <Award size={10} /> Tamaam Craftsmanship Standard
           </div>
           <h2 className="font-serif text-3xl md:text-5xl text-[var(--color-text-primary)] tracking-wide mb-5">
-            The Anatomy of a <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-[#fcd34d]">Premium Book</span>
+            The Anatomy of a <ShinyText text="Premium Book" className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-accent)] to-[#fcd34d]" />
           </h2>
           <p className="text-sm font-sans text-[var(--color-text-secondary)] leading-relaxed max-w-xl mx-auto">
             We reject standard commercial mass-printing. Discover the structural differences that turn reading from a simple task into a luxurious ritual.

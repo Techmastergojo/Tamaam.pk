@@ -123,14 +123,30 @@ export function Mascot({ currentAction = 'idle', contextData = null }) {
       <motion.div
         animate={animateProps}
         transition={animTransition}
-        className="w-28 h-28 pointer-events-auto cursor-pointer flex items-center justify-center overflow-visible relative group"
+        className="w-32 h-32 pointer-events-auto cursor-pointer flex items-center justify-center relative group"
       >
         {/* Main Portrait Vector SVG matching logo */}
-        <svg viewBox="0 0 120 120" className="w-full h-full overflow-visible">
+        <svg viewBox="-5 -5 130 130" className="w-full h-full overflow-visible">
           {/* Animated Steam lines from Chai cup */}
           <g className="steam-container">
-            <path d="M 85,50 Q 82,42 86,36 T 83,28" fill="none" stroke="#D4AF37" strokeWidth="1.5" strokeLinecap="round" opacity="0.8" className="animate-steam-1" />
-            <path d="M 91,48 Q 94,40 90,34 T 93,26" fill="none" stroke="#D4AF37" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" className="animate-steam-2" />
+            <motion.path 
+              d="M 85,50 Q 82,42 86,36 T 83,28" 
+              fill="none" 
+              stroke="#D4AF37" 
+              strokeWidth="1.5" 
+              strokeLinecap="round" 
+              animate={{ y: [0, -10], opacity: [0, 0.7, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.path 
+              d="M 91,48 Q 94,40 90,34 T 93,26" 
+              fill="none" 
+              stroke="#D4AF37" 
+              strokeWidth="1.5" 
+              strokeLinecap="round" 
+              animate={{ y: [0, -15], opacity: [0, 0.6, 0] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: "linear", delay: 1 }}
+            />
           </g>
 
           {/* Background circular halo highlight */}
@@ -197,31 +213,6 @@ export function Mascot({ currentAction = 'idle', contextData = null }) {
           <path d="M 78,72 Q 82,73 82,75" fill="none" stroke="#e5bc94" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M 79,76 Q 83,77 83,79" fill="none" stroke="#e5bc94" strokeWidth="2.5" strokeLinecap="round" />
         </svg>
-
-        {/* Steam animations */}
-        <style>{`
-          @keyframes steam-drift-1 {
-            0% { transform: translateY(0) scaleX(0.9); opacity: 0; }
-            15% { opacity: 0.7; }
-            50% { transform: translateY(-10px) scaleX(1.3) translateX(-3px); opacity: 0.4; }
-            100% { transform: translateY(-22px) scaleX(0.7) translateX(3px); opacity: 0; }
-          }
-          @keyframes steam-drift-2 {
-            0% { transform: translateY(0) scaleX(1); opacity: 0; }
-            20% { opacity: 0.8; }
-            60% { transform: translateY(-12px) scaleX(0.8) translateX(4px); opacity: 0.4; }
-            100% { transform: translateY(-26px) scaleX(1.2) translateX(-2px); opacity: 0; }
-          }
-          .animate-steam-1 {
-            animation: steam-drift-1 3.2s infinite linear;
-            transform-origin: bottom center;
-          }
-          .animate-steam-2 {
-            animation: steam-drift-2 3.8s infinite linear;
-            transform-origin: bottom center;
-            animation-delay: 1.6s;
-          }
-        `}</style>
       </motion.div>
     </div>
   );

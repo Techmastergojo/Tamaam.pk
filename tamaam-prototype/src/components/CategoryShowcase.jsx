@@ -1,18 +1,23 @@
 import React from 'react';
-import { Book, Award, Sparkles, Shield, Bookmark, Heart } from 'lucide-react';
+import { Book, Award, Sparkles, Shield, Bookmark, Heart, FileText, Brain, Briefcase, Smile, Users } from 'lucide-react';
+import { SpotlightCard } from './ReactBits/SpotlightCard';
 
 const CATEGORIES = [
-  { name: 'Book Deals', count: '15 Sets', desc: 'Curated box sets & collection bundles', icon: Sparkles },
-  { name: 'Psychology', count: '12 Volumes', desc: 'Personal growth & strategic thinking', icon: Award },
-  { name: 'Fiction', count: '8 Novels', desc: 'Bestselling novels & fantasy epics', icon: Heart },
-  { name: 'Philosophy & Society', count: '10 Classics', desc: 'Timeless masterpieces and prose', icon: Book },
-  { name: 'Islamic', count: '6 Guides', desc: 'Islamic history & literature prep', icon: Shield },
-  { name: 'Business & Wealth', count: '9 Volumes', desc: 'Economics, finance & mindset', icon: Bookmark },
+  { name: 'Deals', icon: Sparkles },
+  { name: 'Business', icon: Briefcase },
+  { name: 'Children', icon: Smile },
+  { name: 'Competitive Exam', icon: Award },
+  { name: 'Fiction', icon: Heart },
+  { name: 'Literature', icon: Bookmark },
+  { name: 'Non-Fiction', icon: FileText },
+  { name: 'Philosophy', icon: Brain },
+  { name: 'Romance', icon: Users },
+  { name: 'Self Help', icon: Shield },
 ];
 
 export function CategoryShowcase({ onCategorySelect }) {
   return (
-    <section className="py-20 px-6 border-b border-[var(--color-border-hairline)] bg-[#0A0A0C] relative">
+    <section id="categories" className="py-20 px-6 border-b border-[var(--color-border-hairline)] bg-[#0A0A0C] relative">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-16">
@@ -26,31 +31,30 @@ export function CategoryShowcase({ onCategorySelect }) {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {CATEGORIES.map((cat, idx) => {
             const Icon = cat.icon;
             return (
-              <div
+              <SpotlightCard
                 key={cat.name}
-                onClick={() => onCategorySelect(cat.name)}
-                className="bg-[#141418] hover:bg-[#1C1C22] border border-[var(--color-border-hairline)] hover:border-[var(--color-accent)]/30 p-6 rounded-sm cursor-pointer flex flex-col items-center text-center justify-between group transition-all duration-300 relative"
+                spotlightColor="rgba(212, 175, 55, 0.15)"
+                className="bg-[#141418] hover:bg-[#1C1C22] border border-[var(--color-border-hairline)] p-6 rounded-sm cursor-pointer flex flex-col items-center text-center justify-between group transition-all duration-300"
               >
-                {/* Accent corner border */}
-                <div className="absolute top-0 right-0 w-2 h-2 border-r border-t border-[var(--color-accent)]/0 group-hover:border-[var(--color-accent)]/40 transition-all duration-300"></div>
-                
-                <div className="mb-4 text-[var(--color-accent)]/70 group-hover:text-[var(--color-accent)] transition-colors duration-300">
-                  <Icon size={24} strokeWidth={1.5} />
-                </div>
+                <div 
+                  onClick={() => onCategorySelect(cat.name)}
+                  className="flex flex-col items-center w-full h-full"
+                >
+                  <div className="mb-4 text-[var(--color-accent)]/70 group-hover:text-[var(--color-accent)] transition-colors duration-300">
+                    <Icon size={24} strokeWidth={1.5} />
+                  </div>
 
-                <div>
-                  <h3 className="font-serif text-sm text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors duration-300">
-                    {cat.name === 'Book Deals' ? 'Deals' : cat.name}
-                  </h3>
-                  <p className="text-[9px] font-sans uppercase tracking-widest text-text/40 mt-1">
-                    {cat.count}
-                  </p>
+                  <div>
+                    <h3 className="font-serif text-sm text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors duration-300">
+                      {cat.name}
+                    </h3>
+                  </div>
                 </div>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>
