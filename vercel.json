@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "buildCommand": "cd tamaam-prototype && npm install && npm run build",
+  "outputDirectory": "tamaam-prototype/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
